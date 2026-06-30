@@ -1,0 +1,534 @@
+.my-att-layout {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  width: 100%;
+}
+
+@media (max-width: 1100px) {
+  .my-att-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.my-att-clock-card {
+  text-align: center;
+}
+
+.my-att-card-header {
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.my-att-clock-display {
+  margin: 12px 0 4px;
+}
+
+.my-att-clock-display .live-clock {
+  font-size: 42px;
+  color: var(--gray-800);
+}
+
+.my-att-short-date {
+  font-size: 13px;
+  color: var(--gray-500);
+  margin-bottom: 16px;
+}
+
+.my-att-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.my-att-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.my-att-status-dot.gray { background: var(--gray-400); }
+.my-att-status-dot.green { background: var(--success); }
+.my-att-status-dot.amber { background: var(--warning); }
+
+.my-att-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.my-att-primary-btn {
+  padding: 12px 36px;
+  font-size: 15px;
+}
+
+.my-att-break-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.my-att-break-row .form-select {
+  width: auto;
+  padding: 8px 36px 8px 16px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  font-weight: 500;
+  font-family: inherit;
+  color: var(--gray-700);
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M3 4.5 6 7.5 9 4.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  cursor: pointer;
+  transition: all 0.15s;
+  appearance: none;
+  white-space: nowrap;
+}
+
+.my-att-break-row .form-select:hover {
+  background-color: var(--gray-50);
+}
+
+.my-att-break-row .form-select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.15);
+}
+
+.my-att-first-in {
+  font-size: 13px;
+  color: var(--gray-500);
+  margin-bottom: 4px;
+}
+
+.my-att-elapsed-timer {
+  font-size: 28px;
+  font-weight: 600;
+  font-family: var(--mono);
+  color: var(--primary);
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+  min-width: 9ch;
+  display: inline-block;
+}
+
+.my-att-live-net {
+  font-variant-numeric: tabular-nums;
+}
+
+.my-att-elapsed-label {
+  font-size: 13px;
+  color: var(--gray-500);
+  margin-bottom: 6px;
+}
+
+.my-att-summary {
+  margin: 12px 0 20px;
+  background: var(--gray-50);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+}
+
+.my-att-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  text-align: center;
+}
+
+.my-att-summary-label {
+  font-size: 11px;
+  color: var(--gray-400);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.my-att-summary-value {
+  font-size: 18px;
+  font-weight: 700;
+  font-family: var(--mono);
+}
+
+.my-att-total-hours {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-top: 12px;
+}
+
+.my-att-net-hours {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--success);
+  margin-bottom: 20px;
+}
+
+.my-att-net-sub {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--gray-400);
+  margin-top: 2px;
+}
+
+.my-att-today-log {
+  text-align: left;
+  margin-top: 20px;
+}
+
+.my-att-today-log-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gray-400);
+  margin-bottom: 8px;
+}
+
+.my-att-break-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--gray-100);
+  font-size: 13px;
+}
+
+.my-att-away-label {
+  font-weight: 500;
+  color: var(--gray-500);
+}
+
+.my-att-break-time {
+  color: var(--gray-400);
+  margin-left: 4px;
+}
+
+.my-att-month-form {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.my-att-month-form .form-select {
+  width: auto;
+  padding: 5px 28px 5px 10px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  font-size: 12.5px;
+  font-weight: 500;
+  font-family: inherit;
+  color: var(--gray-700);
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M3 4.5 6 7.5 9 4.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  cursor: pointer;
+  transition: all 0.15s;
+  appearance: none;
+}
+
+.my-att-month-form .form-select:hover {
+  background-color: var(--gray-50);
+}
+
+.my-att-month-form .form-select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.15);
+}
+
+.my-att-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.my-att-stat-box {
+  text-align: center;
+  padding: 12px;
+  background: var(--gray-50);
+  border-radius: var(--radius);
+}
+
+.my-att-stat-value {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.my-att-stat-value.success { color: var(--success); }
+.my-att-stat-value.primary { color: var(--primary); }
+.my-att-stat-value.warning { color: var(--warning); }
+
+.att-log-table-wrap {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.att-log-table {
+  width: 100%;
+  min-width: 640px;
+}
+
+.mono-cell {
+  font-family: var(--mono);
+}
+
+.my-att-detail-btn {
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+.my-att-day-modal-body {
+  padding: 0;
+}
+
+.my-att-day-summary {
+  background: var(--gray-50);
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  text-align: center;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.my-att-day-summary-label {
+  font-size: 11px;
+  color: var(--gray-400);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.my-att-day-summary-value {
+  font-size: 18px;
+  font-weight: 700;
+  font-family: var(--mono);
+}
+
+.my-att-day-summary-value.primary {
+  color: var(--primary);
+}
+
+.my-att-day-content {
+  padding: 16px 20px;
+}
+
+.my-att-day-section-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gray-500);
+  margin-bottom: 12px;
+}
+
+.my-att-day-section-title i {
+  margin-right: 5px;
+}
+
+.my-att-day-forced-notice {
+  background: #fef3c7;
+  border-left: 3px solid #f59e0b;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  color: #b45309;
+  margin-bottom: 12px;
+}
+
+.my-att-day-row,
+.my-att-day-breaks-list-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.my-att-day-row-forced {
+  background: #fffbeb;
+  margin: 0 -4px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+}
+
+.my-att-day-row-title,
+.my-att-day-added-title,
+.my-att-day-break-title {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.my-att-day-row-times {
+  font-size: 12.5px;
+  color: var(--gray-500);
+  font-family: var(--mono);
+  margin-top: 2px;
+}
+
+.my-att-day-row-times.inline {
+  display: inline;
+  margin-top: 0;
+  margin-left: 4px;
+}
+
+.my-att-day-row-dur {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--primary);
+  white-space: nowrap;
+  margin-left: 12px;
+}
+
+.my-att-day-row-dur.forced {
+  color: #b45309;
+}
+
+.my-att-day-row-dur.primary {
+  color: var(--primary);
+}
+
+.my-att-day-forced-tag {
+  font-size: 11px;
+  background: #f59e0b;
+  color: #fff;
+  border-radius: 10px;
+  padding: 1px 7px;
+  margin-left: 6px;
+  font-weight: 600;
+}
+
+.my-att-day-forced-time {
+  color: #b45309;
+}
+
+.my-att-day-forced-box {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--gray-100);
+  background: #fef3c7;
+  margin: 0 -4px;
+  border-radius: var(--radius);
+  border-left: 3px solid #f59e0b;
+}
+
+.my-att-day-forced-box-title {
+  font-weight: 600;
+  font-size: 12.5px;
+  color: #b45309;
+}
+
+.my-att-day-forced-box-time {
+  font-size: 12px;
+  color: #92400e;
+  font-family: var(--mono);
+  margin-top: 1px;
+}
+
+.my-att-day-forced-box-note {
+  font-size: 11.5px;
+  color: #b45309;
+  font-style: italic;
+  margin-top: 2px;
+}
+
+.my-att-day-added-box,
+.my-att-day-break-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--gray-100);
+  margin: 0 -4px;
+  border-radius: var(--radius);
+}
+
+.my-att-day-added-box {
+  background: var(--primary-light);
+}
+
+.my-att-day-break-box {
+  background: var(--warning-light);
+}
+
+.my-att-day-added-note,
+.my-att-day-break-note {
+  font-size: 11.5px;
+  font-style: italic;
+  margin-top: 2px;
+}
+
+.my-att-day-added-note {
+  color: var(--primary);
+}
+
+.my-att-day-break-note {
+  color: var(--gray-500);
+}
+
+.my-att-day-hr-badge {
+  font-size: 11px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 10px;
+  padding: 1px 7px;
+  margin-left: 4px;
+  font-weight: 600;
+}
+
+.my-att-day-hr-badge.sm {
+  padding: 1px 6px;
+  margin-right: 4px;
+}
+
+.my-att-day-deduct-tag {
+  font-size: 10px;
+  color: var(--gray-500);
+  margin-left: 6px;
+}
+
+.my-att-day-deduct-tag.deducted {
+  color: #b45309;
+}
+
+.my-att-day-empty {
+  color: var(--gray-400);
+  font-size: 13px;
+  padding: 8px 0;
+}
+
+.my-att-day-breaks-section {
+  margin-top: 16px;
+}
+
+.my-att-day-breaks-list-row {
+  padding: 8px 0;
+}
+
+.my-att-day-break-list-note {
+  font-size: 11px;
+  color: var(--gray-400);
+  font-style: italic;
+  margin-top: 2px;
+}
+
+.my-att-day-breaks-toggle {
+  margin-top: 16px;
+  width: 100%;
+  justify-content: center;
+}
+
+.my-att-day-breaks-list-row .badge-teal {
+  background: var(--info-light, #ccfbf1);
+  color: var(--info, #0d9488);
+}

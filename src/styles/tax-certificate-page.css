@@ -1,0 +1,131 @@
+.tax-certificate-page .cert-wrap {
+  background: #fff;
+  max-width: 860px;
+  margin: 0 auto;
+  border: 1px solid #e5e7eb;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.tax-certificate-page .cert-top {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+  color: #fff;
+  padding: 28px 36px 22px;
+}
+
+.tax-certificate-page .cert-section {
+  padding: 20px 36px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.tax-certificate-page .cert-label {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  margin-bottom: 2px;
+}
+
+.tax-certificate-page .cert-value {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.tax-certificate-page .info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.tax-certificate-page .cert-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.tax-certificate-page .cert-table th {
+  background: #f8fafc;
+  padding: 9px 12px;
+  text-align: left;
+  border: 1px solid #e2e8f0;
+  font-weight: 600;
+  color: #475569;
+}
+
+.tax-certificate-page .cert-table td {
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+.tax-certificate-page .cert-table tr:nth-child(even) td {
+  background: #fafbfc;
+}
+
+.tax-certificate-page .cert-total td {
+  background: #eff6ff !important;
+  font-weight: 700;
+  color: #1e40af;
+}
+
+.tax-certificate-page .stamp-box {
+  border: 2.5px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.tax-certificate-page .summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.tax-certificate-page .summary-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+@media (max-width: 768px) {
+  .tax-certificate-page .info-grid,
+  .tax-certificate-page .summary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media print {
+  .sidebar,
+  .topbar,
+  .section-header,
+  .no-print,
+  nav {
+    display: none !important;
+  }
+
+  .main-wrapper {
+    margin: 0 !important;
+  }
+
+  .content {
+    padding: 4px !important;
+  }
+
+  .tax-certificate-page .cert-wrap {
+    box-shadow: none !important;
+  }
+
+  body {
+    background: #fff !important;
+  }
+}

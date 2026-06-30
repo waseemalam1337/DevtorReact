@@ -1,0 +1,162 @@
+.pf-config-page .section-header {
+  margin-bottom: 12px;
+}
+
+.pf-config-page .section-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.pf-config-page .company-selector {
+  background: var(--primary-light);
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius-lg);
+  padding: 12px 18px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pf-config-page .company-selector-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.pf-config-page .company-selector select {
+  width: auto;
+}
+
+.pf-config-page .pf-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .pf-config-page .pf-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pf-config-page .current-rate-card {
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.pf-config-page .current-rate-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gray-400);
+  margin-bottom: 8px;
+}
+
+.pf-config-page .current-rate-value {
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1;
+}
+
+.pf-config-page .current-rate-value span {
+  font-size: 24px;
+}
+
+.pf-config-page .current-rate-sub {
+  font-size: 12px;
+  color: var(--gray-400);
+  margin-top: 6px;
+}
+
+.pf-config-page .current-rate-effective {
+  font-size: 12px;
+  color: var(--gray-500);
+  margin-top: 8px;
+}
+
+.pf-config-page .update-form-card {
+  padding: 20px;
+}
+
+.pf-config-page .update-form-title {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.pf-config-page .update-form-title i {
+  color: var(--primary);
+  margin-right: 6px;
+}
+
+.pf-config-page .form-hint {
+  font-size: 12px;
+  color: var(--gray-400);
+  margin-top: 3px;
+}
+
+.pf-config-page .history-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.pf-config-page .history-header {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--gray-100);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.pf-config-page .history-header i {
+  color: var(--primary);
+  margin-right: 6px;
+}
+
+.pf-config-page .history-empty {
+  padding: 40px;
+  text-align: center;
+  color: var(--gray-400);
+}
+
+.pf-config-page .history-empty i {
+  font-size: 28px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.pf-config-page .history-row-current {
+  background: var(--primary-light);
+}
+
+.pf-config-page .history-rate {
+  color: var(--primary);
+  font-size: 15px;
+}
+
+.pf-config-page .history-notes {
+  font-size: 12.5px;
+  color: var(--gray-500);
+}
+
+.pf-config-page .history-recorded {
+  font-size: 12px;
+  color: var(--gray-400);
+}
+
+.pf-config-page .history-changed-by {
+  font-size: 13px;
+}
+
+.pf-config-page .history-date {
+  font-family: var(--mono);
+}
+
+.pf-config-page .badge-current {
+  margin-left: 4px;
+}

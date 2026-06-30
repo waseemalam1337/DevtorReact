@@ -1,0 +1,79 @@
+.holidays-page .holiday-month-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.holidays-page .holiday-month-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.holidays-page .holiday-month-header {
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.holidays-page .holiday-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.holidays-page .holiday-date-badge {
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-weight: 700;
+  font-size: 12px;
+  text-align: center;
+  min-width: 42px;
+  flex-shrink: 0;
+}
+
+.holidays-page .holiday-date-badge.mandatory {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.holidays-page .holiday-date-badge.optional {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.holidays-page .holiday-date-badge .day-name {
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.holidays-page .holiday-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.holidays-page .holiday-name {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.holidays-page .holiday-desc {
+  font-size: 12px;
+  color: var(--gray-400);
+}
+
+.holidays-page .optional-pill {
+  font-size: 11px;
+  background: #fef3c7;
+  color: #92400e;
+  padding: 1px 6px;
+  border-radius: 8px;
+}
+
+.holidays-page .overrides-section {
+  padding-top: 24px;
+  margin-top: 24px;
+}

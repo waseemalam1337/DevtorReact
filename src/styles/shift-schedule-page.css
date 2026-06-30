@@ -1,0 +1,248 @@
+.shift-schedule-page .section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.shift-schedule-page .section-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.shift-schedule-page .upgrade-banner {
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+
+.shift-schedule-page .layout-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .shift-schedule-page .layout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.shift-schedule-page .employee-list-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.shift-schedule-page .employee-list-header {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--gray-100);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gray-500);
+}
+
+.shift-schedule-page .employee-list-body {
+  max-height: calc(100vh - 220px);
+  overflow-y: auto;
+}
+
+.shift-schedule-page .employee-list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  text-decoration: none;
+  color: inherit;
+  border-bottom: 1px solid var(--gray-50);
+  cursor: pointer;
+  background: transparent;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+}
+
+.shift-schedule-page .employee-list-item.active {
+  background: var(--primary-light);
+}
+
+.shift-schedule-page .employee-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.shift-schedule-page .employee-list-item.active .employee-avatar {
+  background: var(--primary);
+  color: #fff;
+}
+
+.shift-schedule-page .employee-list-name {
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.shift-schedule-page .employee-list-shift {
+  font-size: 11px;
+  color: var(--gray-400);
+}
+
+.shift-schedule-page .info-card {
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.shift-schedule-page .info-label {
+  font-size: 12px;
+  color: var(--gray-400);
+  margin-bottom: 3px;
+}
+
+.shift-schedule-page .info-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--gray-200);
+}
+
+.shift-schedule-page .sched-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.shift-schedule-page .sched-tab {
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--gray-200);
+  background: var(--gray-50);
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--gray-700);
+}
+
+.shift-schedule-page .sched-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.shift-schedule-page .sched-panel {
+  display: none;
+}
+
+.shift-schedule-page .sched-panel.active {
+  display: block;
+}
+
+.shift-schedule-page .form-card {
+  padding: 20px;
+}
+
+.shift-schedule-page .form-card-title {
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.shift-schedule-page .form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .shift-schedule-page .form-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.shift-schedule-page .month-day-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.shift-schedule-page .month-day-card {
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+
+.shift-schedule-page .month-day-title {
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.shift-schedule-page .month-day-title.weekend {
+  color: var(--gray-400);
+}
+
+.shift-schedule-page .month-time-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.shift-schedule-page .overrides-card {
+  padding: 0;
+  overflow: hidden;
+  margin-top: 16px;
+}
+
+.shift-schedule-page .overrides-header {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--gray-100);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.shift-schedule-page .empty-panel {
+  padding: 48px;
+  text-align: center;
+  color: var(--gray-400);
+}
+
+.shift-schedule-page .empty-panel i {
+  font-size: 36px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.shift-schedule-page .warning-banner {
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  font-size: 13.5px;
+}
+
+.shift-schedule-page .time-mono {
+  font-family: var(--mono);
+  font-size: 12px;
+}

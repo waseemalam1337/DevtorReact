@@ -1,0 +1,211 @@
+.time-requests-admin-page .section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.time-requests-admin-page .section-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.time-requests-admin-page .status-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.time-requests-admin-page .status-tab-count {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  padding: 1px 7px;
+  margin-left: 4px;
+  font-size: 11px;
+}
+
+.time-requests-admin-page .btn-outline .status-tab-count {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.time-requests-admin-page .employee-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.time-requests-admin-page .employee-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.time-requests-admin-page .employee-name {
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.time-requests-admin-page .employee-designation {
+  font-size: 11.5px;
+  color: var(--gray-400);
+}
+
+.time-requests-admin-page .time-mono {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.time-requests-admin-page .time-sub {
+  color: var(--gray-400);
+}
+
+.time-requests-admin-page .reason-cell {
+  max-width: 180px;
+  font-size: 13px;
+}
+
+.time-requests-admin-page .attendance-cell {
+  font-size: 12.5px;
+}
+
+.time-requests-admin-page .attendance-hours {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.time-requests-admin-page .review-meta {
+  font-size: 11px;
+  color: var(--gray-400);
+  margin-top: 2px;
+}
+
+.time-requests-admin-page .review-note {
+  font-size: 11.5px;
+  color: var(--gray-500);
+  margin-top: 3px;
+  font-style: italic;
+}
+
+.time-requests-admin-page .action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.time-requests-admin-page .entry-work { background: #dcfce7; color: #15803d; }
+.time-requests-admin-page .entry-lunch { background: #dbeafe; color: #1d4ed8; }
+.time-requests-admin-page .entry-short { background: #fef3c7; color: #d97706; }
+.time-requests-admin-page .entry-prayer { background: #ccfbf1; color: #0f766e; }
+.time-requests-admin-page .entry-other { background: var(--gray-100); color: var(--gray-600); }
+
+.time-requests-admin-page .tr-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+  padding: 20px;
+}
+
+.time-requests-admin-page .tr-modal {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 460px;
+  overflow: hidden;
+}
+
+.time-requests-admin-page .tr-modal-header {
+  padding: 14px 18px;
+  color: #fff;
+}
+
+.time-requests-admin-page .tr-modal-header.success { background: var(--success); }
+.time-requests-admin-page .tr-modal-header.danger { background: var(--danger); }
+
+.time-requests-admin-page .tr-modal-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.time-requests-admin-page .tr-modal-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.time-requests-admin-page .tr-modal-close {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #fff;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.time-requests-admin-page .tr-modal-body {
+  padding: 18px;
+}
+
+.time-requests-admin-page .tr-modal-footer {
+  padding: 14px 18px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid var(--gray-100);
+}
+
+.time-requests-admin-page .approve-summary {
+  background: var(--success-light, #ecfdf5);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  font-size: 13.5px;
+  color: var(--success);
+}
+
+.time-requests-admin-page .approve-type-info {
+  background: var(--gray-50);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  font-size: 12.5px;
+  color: var(--gray-600);
+}
+
+.time-requests-admin-page .approve-info-box {
+  background: var(--primary-light);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: var(--primary);
+}
+
+.time-requests-admin-page .empty-row {
+  text-align: center;
+  padding: 36px;
+  color: var(--gray-400);
+}
+
+.time-requests-admin-page .empty-row i {
+  font-size: 28px;
+  display: block;
+  margin-bottom: 8px;
+}

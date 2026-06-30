@@ -1,0 +1,378 @@
+/* ── Shared super-admin page layout (matches PHP companies.php / user_management.php) ── */
+
+.admin-page .section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-page .section-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--gray-900);
+}
+
+.admin-page .admin-filter-bar {
+  background: #fff;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.admin-page .admin-filter-bar .form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-700);
+  margin-bottom: 6px;
+}
+
+.admin-page .admin-filter-bar .form-control,
+.admin-page .admin-filter-bar .form-select {
+  padding: 9px 12px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  color: var(--gray-800);
+  background: #fff;
+  min-height: 38px;
+}
+
+.admin-page .admin-filter-bar .form-control {
+  width: 220px;
+}
+
+.admin-page .admin-filter-bar .form-select {
+  min-width: 160px;
+}
+
+.admin-page .admin-filter-bar .form-control:focus,
+.admin-page .admin-filter-bar .form-select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.15);
+}
+
+.admin-page .admin-filter-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.admin-page .admin-table-actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.admin-page .admin-table-actions .btn.btn-xs {
+  padding: 4px 8px;
+  font-size: 11.5px;
+  min-height: 26px;
+  white-space: nowrap;
+}
+
+.admin-page .user-row-company {
+  font-size: 11px;
+  color: var(--gray-400);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 10px 14px 4px;
+  background: var(--gray-50);
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.admin-page .mono-cell {
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+
+.admin-page .salary-block {
+  background: var(--gray-50);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-top: 4px;
+}
+
+.admin-page .salary-block-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gray-500);
+  margin-bottom: 12px;
+}
+
+.admin-page .salary-preview-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 13px;
+  padding-top: 8px;
+  border-top: 1px solid var(--gray-200);
+  margin-top: 4px;
+}
+
+.admin-page .info-banner {
+  background: var(--primary-light);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--primary);
+}
+
+.admin-modal .emp-modal-body {
+  padding: 20px 24px;
+  max-height: calc(100vh - 180px);
+  overflow-y: auto;
+}
+
+.admin-modal .emp-modal-body .form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-700);
+  margin-bottom: 6px;
+}
+
+.admin-modal .emp-modal-body .form-control,
+.admin-modal .emp-modal-body .form-select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  color: var(--gray-800);
+  background: #fff;
+}
+
+.admin-modal .emp-modal-body .form-control:focus,
+.admin-modal .emp-modal-body .form-select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.15);
+}
+
+.admin-modal .form-hint {
+  font-size: 12px;
+  color: var(--gray-500);
+  margin-top: 4px;
+}
+
+/* ── Companies page ── */
+
+.companies-page .co-card {
+  background: #fff;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.companies-page .co-card:hover {
+  border-color: var(--gray-300);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.companies-page .co-card.selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.1);
+}
+
+.companies-page .two-col {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.companies-page .tab-bar {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid var(--gray-200);
+  padding: 0 20px;
+}
+
+.companies-page .tab-btn {
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--gray-500);
+  border: none;
+  background: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+.companies-page .tab-btn:hover:not(.active) {
+  color: var(--gray-700);
+}
+
+.companies-page .tab-btn.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  font-weight: 500;
+}
+
+.companies-page .tab-panel {
+  display: none;
+}
+
+.companies-page .tab-panel.active {
+  display: block;
+}
+
+.companies-page .tab-panel-users-header {
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--gray-100);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.companies-page .role-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.companies-page .chip-cadmin { background: #eff6ff; color: #1d4ed8; }
+.companies-page .chip-hr { background: #f0fdf4; color: #166534; }
+.companies-page .chip-finance { background: #eff6ff; color: #1e40af; }
+.companies-page .chip-emp { background: #f1f5f9; color: #475569; }
+
+.companies-page .co-stat-box {
+  border-radius: var(--radius);
+  padding: 12px;
+  text-align: center;
+}
+
+.companies-page .co-stat-value {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.companies-page .co-stat-label {
+  font-size: 11px;
+  color: var(--gray-500);
+  margin-top: 2px;
+}
+
+.companies-page .co-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--gray-100);
+  font-size: 13px;
+  color: var(--gray-600);
+}
+
+.companies-page .dept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.companies-page .dept-card-item {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+
+.companies-page .quick-add-dept-form {
+  background: var(--primary-light);
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius);
+  padding: 14px;
+}
+
+.companies-page .quick-add-dept-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.companies-page .quick-add-dept-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.companies-page .quick-add-dept-row .form-control {
+  flex: 1;
+  min-width: 160px;
+  padding: 9px 12px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  font-size: 13.5px;
+}
+
+.companies-page .quick-action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.companies-page .quick-action-link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.15s;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+}
+
+.companies-page .quick-action-link:hover {
+  opacity: 0.8;
+}
+
+.companies-page .select-company-card {
+  text-align: center;
+  padding: 56px;
+  color: var(--gray-400);
+}
+
+@media (max-width: 860px) {
+  .companies-page .two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .companies-page .quick-action-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,79 @@
+.fbr-payments-page .fbr-month-card {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.fbr-payments-page .fbr-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  border: 1px solid var(--gray-200);
+  cursor: pointer;
+}
+
+.fbr-payments-page .fbr-card.paid {
+  border-left: 3px solid var(--success);
+}
+
+.fbr-payments-page .fbr-card.pending {
+  border-left: 3px solid var(--warning);
+}
+
+.fbr-payments-page .fbr-card.partial {
+  border-left: 3px solid var(--primary);
+}
+
+.fbr-payments-page .fbr-card.none {
+  border-left: 3px solid var(--gray-200);
+  background: var(--gray-50);
+}
+
+.fbr-payments-page .fbr-card-title {
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.fbr-payments-page .fbr-card-line {
+  font-size: 12px;
+  color: var(--gray-500);
+}
+
+.fbr-payments-page .fbr-card-diff {
+  font-size: 11px;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.fbr-payments-page .amount-cell {
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--success);
+}
+
+.fbr-payments-page .ref-cell {
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+
+.fbr-payments-page .notes-cell {
+  font-size: 12px;
+  color: var(--gray-500);
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fbr-payments-page .form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .fbr-payments-page .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}

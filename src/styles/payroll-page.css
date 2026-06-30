@@ -1,0 +1,160 @@
+.payroll-page .period-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.payroll-page .header-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.payroll-page .payroll-days {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.payroll-page .deduction-lines {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.payroll-page .deduction-lines .deduct {
+  color: var(--danger);
+}
+
+.payroll-page .deduction-lines .tax {
+  color: var(--warning);
+}
+
+.payroll-page .deduction-lines .incentive {
+  color: var(--success);
+}
+
+.payroll-page .net-salary {
+  color: var(--primary);
+  font-size: 14px;
+}
+
+.payroll-page .bank-cell {
+  font-size: 12px;
+  color: var(--gray-600);
+}
+
+.payroll-page .bank-mono {
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.payroll-page .emp-select-list {
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius);
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.payroll-page .emp-select-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--gray-50);
+  cursor: pointer;
+}
+
+.payroll-page .emp-select-row:hover {
+  background: var(--gray-50);
+}
+
+.payroll-page .emp-select-meta {
+  font-size: 12px;
+  color: var(--gray-400);
+}
+
+.payroll-page .emp-select-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.payroll-page .regen-warning {
+  margin-top: 12px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: #c2410c;
+}
+
+.payroll-page .info-box {
+  background: var(--primary-light);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 12.5px;
+  color: var(--primary);
+  margin-top: 12px;
+}
+
+.payroll-page .incentive-modal-header {
+  background: #059669;
+  color: #fff;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+.payroll-page .incentive-modal-header button {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #fff;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.payroll-page .taxable-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--gray-50);
+  border-radius: var(--radius);
+  border: 1px solid var(--gray-200);
+  cursor: pointer;
+}
+
+.payroll-page .taxable-box input {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.payroll-page .incentive-emp-list {
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.payroll-page .incentive-emp-toolbar {
+  padding: 8px 14px;
+  background: var(--gray-50);
+  border-bottom: 1px solid var(--gray-100);
+  display: flex;
+  gap: 8px;
+}
+
+.payroll-page .tfoot-totals {
+  background: var(--gray-50);
+  font-weight: 600;
+}

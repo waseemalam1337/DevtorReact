@@ -1,0 +1,277 @@
+.payslip-print-page {
+  min-height: 100vh;
+  background: var(--gray-100);
+  padding: 30px 20px;
+}
+
+.payslip-print-page .no-print-bar {
+  display: flex;
+  gap: 10px;
+  max-width: 780px;
+  margin: 0 auto 20px;
+}
+
+.payslip-print-page .ps-card {
+  background: #fff;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.payslip-print-page .ps-header {
+  background: var(--gray-900);
+  color: #fff;
+  padding: 28px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.payslip-print-page .ps-logo-box {
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.payslip-print-page .ps-logo-box img {
+  max-height: 44px;
+  max-width: 140px;
+  object-fit: contain;
+  display: block;
+}
+
+.payslip-print-page .ps-company {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.payslip-print-page .ps-company-detail {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 4px;
+  line-height: 1.6;
+}
+
+.payslip-print-page .ps-title-block {
+  text-align: right;
+}
+
+.payslip-print-page .ps-slip-title {
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #93c5fd;
+}
+
+.payslip-print-page .ps-slip-period {
+  font-size: 24px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.payslip-print-page .ps-body {
+  padding: 20px 32px 32px;
+}
+
+.payslip-print-page .ps-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 32px;
+  margin-bottom: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.payslip-print-page .ps-meta-block {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+}
+
+.payslip-print-page .ps-meta-block label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gray-400);
+  white-space: nowrap;
+  flex-shrink: 0;
+  width: 130px;
+}
+
+.payslip-print-page .ps-meta-block label::after {
+  content: ':';
+  margin-right: 6px;
+}
+
+.payslip-print-page .ps-meta-block span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-800);
+}
+
+.payslip-print-page .ps-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.payslip-print-page .ps-col-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 2px solid var(--gray-200);
+}
+
+.payslip-print-page .ps-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 13.5px;
+  border-bottom: 1px solid var(--gray-50);
+  gap: 12px;
+}
+
+.payslip-print-page .ps-row .label {
+  color: var(--gray-600);
+}
+
+.payslip-print-page .ps-row .amount {
+  font-weight: 500;
+  color: var(--gray-800);
+  white-space: nowrap;
+}
+
+.payslip-print-page .ps-row .deduct {
+  color: var(--danger);
+  white-space: nowrap;
+}
+
+.payslip-print-page .ps-row.subtotal {
+  border-top: 1px solid var(--gray-200);
+  margin-top: 4px;
+  padding-top: 10px;
+  font-weight: 600;
+}
+
+.payslip-print-page .ps-attend {
+  display: flex;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.payslip-print-page .ps-attend-cell {
+  flex: 1;
+  text-align: center;
+  padding: 12px 8px;
+  border-right: 1px solid var(--gray-200);
+}
+
+.payslip-print-page .ps-attend-cell:last-child {
+  border-right: none;
+}
+
+.payslip-print-page .ps-attend-cell .val {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.payslip-print-page .ps-attend-cell .lbl {
+  font-size: 11px;
+  color: var(--gray-500);
+  margin-top: 2px;
+}
+
+.payslip-print-page .ps-net {
+  background: var(--gray-900);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 20px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.payslip-print-page .ps-net-label {
+  font-size: 14px;
+  opacity: 0.75;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.payslip-print-page .ps-net-amount {
+  font-size: 32px;
+  font-weight: 700;
+  font-family: var(--mono);
+  color: #34d399;
+}
+
+.payslip-print-page .ps-footer {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+  text-align: center;
+}
+
+.payslip-print-page .ps-sign {
+  border-top: 1px solid var(--gray-300);
+  padding-top: 8px;
+  font-size: 12px;
+  color: var(--gray-500);
+}
+
+.payslip-print-page .ps-note {
+  background: var(--gray-50);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 12px;
+  color: var(--gray-500);
+  margin-top: 20px;
+  text-align: center;
+}
+
+@media print {
+  .payslip-print-page .no-print-bar {
+    display: none;
+  }
+
+  .payslip-print-page {
+    background: #fff;
+    padding: 0;
+  }
+
+  .payslip-print-page .ps-card {
+    max-width: 100%;
+    border: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .payslip-print-page .ps-meta,
+  .payslip-print-page .ps-section {
+    grid-template-columns: 1fr;
+  }
+
+  .payslip-print-page .ps-header {
+    flex-direction: column;
+  }
+
+  .payslip-print-page .ps-title-block {
+    text-align: left;
+  }
+}

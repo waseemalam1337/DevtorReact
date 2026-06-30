@@ -1,0 +1,38 @@
+const TITLES = {
+  dashboard: 'Dashboard',
+  companies: 'Companies',
+  user_management: 'User Management',
+  employees: 'Employees',
+  employee_hierarchy: 'Organization Hierarchy',
+  employee_salary_history: 'Salary History',
+  departments: 'Departments',
+  roles: 'Roles',
+  company_settings: 'Company Settings',
+  role_permissions: 'Role Permissions',
+  pf_config: 'Provident Fund',
+  company_policy: 'Company Policy',
+  attendance_calendar: 'Attendance',
+  attendance_overview: 'Attendance Overview',
+  time_requests_admin: 'Time Requests',
+  shifts: 'Shifts',
+  shift_schedule: 'Shift Scheduling',
+  leaves_admin: 'Leave Requests',
+  disputes_admin: 'Disputes',
+  payroll: 'Payroll',
+  fbr_payments: 'FBR Tax Payments',
+  tax_certificate: 'Tax Certificate',
+  tax_slabs: 'Tax Slabs',
+  holidays: 'Public Holidays',
+  my_attendance: 'My Attendance',
+  time_requests: 'Missing Time',
+  my_leaves: 'My Leaves',
+  my_disputes: 'My Disputes',
+  my_payslip: 'My Payslip',
+  payslip_view: 'Payslip',
+  tax_certificate_my: 'Tax Certificate',
+  profile: 'Profile',
+}
+
+export function getPageTitle(pageId) {
+  return TITLES[pageId] ?? pageId.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+}
