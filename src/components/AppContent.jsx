@@ -102,7 +102,7 @@ export default function AppContent({ user, activePage, onNavigate, onUserRefresh
   }
 
   if (activePage === 'roles') {
-    return <RolesPage user={user} />
+    return <RolesPage user={user} onNavigate={onNavigate} />
   }
 
   if (activePage === 'company_settings') {

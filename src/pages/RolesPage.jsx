@@ -33,7 +33,7 @@ function assignMinRoleLabel(value) {
   return ASSIGN_MIN_ROLE_OPTIONS.find((o) => o.value === value)?.label ?? value
 }
 
-export default function RolesPage({ user }) {
+export default function RolesPage({ user, onNavigate }) {
   const canAccess = canViewPage(user, 'roles')
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -156,6 +156,15 @@ export default function RolesPage({ user }) {
     }
   }
 
+  function openRolePermissions(role) {
+    if (!onNavigate) return
+    const companyId = role.companyId ?? user?.companyId ?? data?.companies?.[0]?.id
+    onNavigate('role_permissions', {
+      companyId: companyId ? Number(companyId) : undefined,
+      role: role.code,
+    })
+  }
+
   if (!canAccess) {
     return (
       <div className="card" style={{ padding: 24 }}>
@@ -230,7 +239,12 @@ export default function RolesPage({ user }) {
                 <div>Assignable by: {assignMinRoleLabel(role.assignMinRole)}</div>
                 <div>Users: {role.userCount}</div>
               </div>
-              <div style={{ display: 'flex', gap: 8 }}>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                {role.code !== 'superadmin' && (
+                  <button type="button" className="btn btn-primary btn-sm" onClick={() => openRolePermissions(role)}>
+                    <i className="fa-solid fa-shield-halved" /> Permissions
+                  </button>
+                )}
                 {canEditRole(role) ? (
                   <button type="button" className="btn btn-outline btn-sm" onClick={() => openEditModal(role)}>
                     <i className="fa-solid fa-pen" /> Edit

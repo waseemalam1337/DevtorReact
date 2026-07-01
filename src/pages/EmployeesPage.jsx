@@ -94,8 +94,11 @@ export default function EmployeesPage({ user, onNavigate }) {
   const [terminateEmployee, setTerminateEmployee] = useState(null)
 
   const isSuperAdmin = hasRole(user.role, 'superadmin')
-  const canManage = hasRole(user.role, 'superadmin', 'companyadmin', 'hr')
-  const canViewSalaryHistory = canAccess(user, 'employees', 'view')
+  const canCreate = canAccess(user, 'employees', 'create')
+  const canEdit = canAccess(user, 'employees', 'edit')
+  const canDelete = canAccess(user, 'employees', 'delete')
+  const canManage = canCreate || canEdit || canDelete
+  const canViewSalaryHistory = canAccess(user, 'salary_history', 'view') || canAccess(user, 'employees', 'view')
 
   const loadEmployees = useCallback(async () => {
     setLoading(true)

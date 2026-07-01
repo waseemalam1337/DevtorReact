@@ -1,4 +1,3 @@
-import { hasRole } from '../utils/roles'
 import { canViewMenuItem, isFullHierarchyRole, showMyWorkspace } from '../utils/permissions'
 
 const CORE_MENU_IDS = new Set([
@@ -7,9 +6,11 @@ const CORE_MENU_IDS = new Set([
   'logout',
 ])
 
-const ADMIN_MENU_IDS = new Set([
-  'dashboard',
+const ALL_MENU_IDS = [
+  'companies',
+  'user_management',
   'employees',
+  'employee_hierarchy',
   'departments',
   'roles',
   'company_settings',
@@ -28,73 +29,35 @@ const ADMIN_MENU_IDS = new Set([
   'tax_certificate',
   'tax_slabs',
   'holidays',
-  'profile',
-  'logout',
-])
-
-const SUPERADMIN_MENU_IDS = new Set([
-  'companies',
-  'user_management',
-])
-
-const MY_WORKSPACE_MENU_IDS = new Set([
   'my_attendance',
-  'attendance_calendar',
   'time_requests',
   'my_leaves',
   'my_disputes',
   'my_payslip',
   'tax_certificate_my',
-  'employee_hierarchy',
-])
-
-const EMPLOYEE_MENU_IDS = new Set([
-  'dashboard',
-  'my_attendance',
-  'attendance_calendar',
-  'time_requests',
-  'my_leaves',
-  'my_disputes',
-  'my_payslip',
-  'tax_certificate_my',
-  'employee_hierarchy',
-  'profile',
-  'logout',
-])
+]
 
 function getVisibleMenuIds(user) {
-  const role = user?.role ?? 'employee'
+  const ids = new Set(CORE_MENU_IDS)
 
-  if (hasRole(role, 'employee')) {
-    return new Set(EMPLOYEE_MENU_IDS)
-  }
+  ALL_MENU_IDS.forEach((id) => {
+    if (canViewMenuItem(user, id)) ids.add(id)
+  })
 
-  const ids = new Set(ADMIN_MENU_IDS)
-  if (hasRole(role, 'superadmin', 'companyadmin', 'hr')) {
-    ids.add('employee_hierarchy')
-  }
-  if (role === 'superadmin') {
-    SUPERADMIN_MENU_IDS.forEach((id) => ids.add(id))
-  }
-  if (showMyWorkspace(user)) {
-    MY_WORKSPACE_MENU_IDS.forEach((id) => ids.add(id))
-  }
   return ids
 }
 
-function item(id, label, icon, roles = null) {
-  return { id, label, icon, roles }
+function item(id, label, icon) {
+  return { id, label, icon }
 }
 
 const NAV_SECTIONS = [
   {
     section: 'Overview',
-    roles: ['superadmin', 'companyadmin', 'hr', 'employee', 'finance'],
     items: [item('dashboard', 'Dashboard', 'fa-gauge-high')],
   },
   {
     section: 'Super Admin',
-    roles: ['superadmin'],
     items: [
       item('companies', 'Companies', 'fa-building'),
       item('user_management', 'User Management', 'fa-users-gear'),
@@ -102,17 +65,15 @@ const NAV_SECTIONS = [
   },
   {
     section: 'Management',
-    roles: ['superadmin', 'companyadmin', 'hr', 'finance'],
     items: [
-      item('employees', 'Employees', 'fa-users', ['superadmin', 'companyadmin', 'hr', 'finance']),
-      item('employee_hierarchy', 'Org Hierarchy', 'fa-sitemap', ['superadmin', 'companyadmin', 'hr']),
-      item('departments', 'Departments', 'fa-sitemap', ['superadmin', 'companyadmin', 'hr']),
-      item('roles', 'Roles', 'fa-user-tag', ['superadmin', 'companyadmin']),
+      item('employees', 'Employees', 'fa-users'),
+      item('employee_hierarchy', 'Org Hierarchy', 'fa-sitemap'),
+      item('departments', 'Departments', 'fa-sitemap'),
+      item('roles', 'Roles', 'fa-user-tag'),
     ],
   },
   {
     section: 'Settings',
-    roles: ['superadmin', 'companyadmin'],
     items: [
       item('company_settings', 'Company Settings', 'fa-gear'),
       item('role_permissions', 'Role Permissions', 'fa-shield-halved'),
@@ -122,7 +83,6 @@ const NAV_SECTIONS = [
   },
   {
     section: 'HR Operations',
-    roles: ['superadmin', 'companyadmin', 'hr', 'finance'],
     items: [
       item('attendance_calendar', 'Attendance', 'fa-clock'),
       item('attendance_overview', 'Attendance Overview', 'fa-table-list'),
@@ -131,8 +91,6 @@ const NAV_SECTIONS = [
       item('shift_schedule', 'Shift Scheduling', 'fa-calendar-week'),
       item('leaves_admin', 'Leave Requests', 'fa-calendar-days'),
       item('disputes_admin', 'Disputes', 'fa-triangle-exclamation'),
-      item('pf_config', 'Provident Fund', 'fa-percent', ['hr', 'finance']),
-      item('company_policy', 'Company Policy', 'fa-shield-halved', ['hr', 'finance']),
       item('payroll', 'Payroll', 'fa-money-check-dollar'),
       item('fbr_payments', 'FBR Tax Payments', 'fa-landmark'),
       item('tax_certificate', 'Tax Certificate', 'fa-certificate'),
@@ -156,7 +114,6 @@ const NAV_SECTIONS = [
   },
   {
     section: 'Account',
-    roles: null,
     items: [
       item('profile', 'Profile', 'fa-user-gear'),
       item('logout', 'Logout', 'fa-right-from-bracket'),
@@ -165,19 +122,16 @@ const NAV_SECTIONS = [
 ]
 
 export function getNavigationForUser(user) {
-  const role = user?.role ?? 'employee'
   const visibleMenuIds = getVisibleMenuIds(user)
 
   return NAV_SECTIONS.map((group) => {
     if (group.showWhen && !group.showWhen(user)) return null
-    if (group.roles && !hasRole(role, ...group.roles)) return null
 
     const items = group.items.filter((navItem) => {
       if (!visibleMenuIds.has(navItem.id) && !CORE_MENU_IDS.has(navItem.id)) return false
-      if (navItem.roles && !hasRole(role, ...navItem.roles)) return false
       if (group.section === 'My Workspace') {
-        if (navItem.id === 'employee_hierarchy' && isFullHierarchyRole(role)) return false
-        return true
+        if (navItem.id === 'employee_hierarchy' && isFullHierarchyRole(user)) return false
+        return canViewMenuItem(user, navItem.id)
       }
       if (CORE_MENU_IDS.has(navItem.id)) return true
       return canViewMenuItem(user, navItem.id)

@@ -69,13 +69,21 @@ export function getPageFromPath(pathname) {
 }
 
 export function syncUrl(pageId, { replace = false, params = {} } = {}) {
-  const path = getPathForPage(pageId, params)
-  const current = window.location.pathname.replace(/\/$/, '') || '/'
-  const target = path.replace(/\/$/, '') || '/'
+  let path = getPathForPage(pageId, params)
+  const search = new URLSearchParams()
+  if (params.companyId) search.set('companyId', String(params.companyId))
+  if (params.role) search.set('role', params.role)
+  const query = search.toString()
+  if (query) path = `${path}?${query}`
+
+  const currentPath = window.location.pathname.replace(/\/$/, '') || '/'
+  const currentSearch = window.location.search
+  const targetPath = path.split('?')[0].replace(/\/$/, '') || '/'
+  const targetSearch = path.includes('?') ? `?${path.split('?')[1]}` : ''
 
   const state = { pageId, params }
 
-  if (current === target) {
+  if (currentPath === targetPath && currentSearch === targetSearch) {
     window.history.replaceState(state, '', path)
     return
   }

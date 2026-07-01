@@ -182,7 +182,7 @@ export default function TaxSlabsPage({ user }) {
     : (selectedFy ? [selectedFy] : [])
 
   return (
-    <div className="company-settings-page">
+    <div className="time-requests-admin-page company-settings-page">
       {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
 
       <div className="section-header mb-3">

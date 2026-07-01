@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import Toast from '../components/Toast'
 import { fetchTaxCertificatePage } from '../services/taxCertificateApi'
 import { formatMoney } from '../utils/formatters'
-import { hasRole } from '../utils/roles'
+import { canAccess } from '../utils/permissions'
 import '../styles/tax-certificate-page.css'
 import '../styles/company-settings-page.css'
 
@@ -221,7 +221,9 @@ function CertificateView({ certificate }) {
 }
 
 export default function TaxCertificatePage({ user, myMode: myModeProp = false }) {
-  const isEmployee = hasRole(user?.role, 'employee')
+  const isAdminView = canAccess(user, 'tax_certificate', 'view')
+    && (canAccess(user, 'employees', 'view') || canAccess(user, 'payroll', 'view'))
+  const requestMyMode = myModeProp || !isAdminView
   const initialYear = useMemo(() => getYearFromQuery(), [])
   const [filterYear, setFilterYear] = useState(initialYear)
   const [employeeId, setEmployeeId] = useState('')
@@ -229,8 +231,6 @@ export default function TaxCertificatePage({ user, myMode: myModeProp = false })
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [toast, setToast] = useState(null)
-
-  const requestMyMode = myModeProp || isEmployee
 
   const load = useCallback(async (year, empId, my) => {
     setLoading(true)

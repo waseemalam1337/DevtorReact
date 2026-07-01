@@ -123,6 +123,8 @@ export default function RolePermissionsPage({ user }) {
     })
   }
 
+  const roleReadOnly = data?.roleReadOnly ?? false
+
   function isModuleFullyGranted(mod) {
     if (!mod.permissions?.length) return false
     return mod.permissions.every((perm) => granted.has(perm.key))
@@ -228,7 +230,12 @@ export default function RolePermissionsPage({ user }) {
       ) : (
         <div className="rp-layout">
           <div className="card rp-role-card">
-            <div className="rp-role-card-header">Select Role</div>
+            <div className="rp-role-card-header">
+              Select Role
+              <span style={{ fontWeight: 400, color: 'var(--gray-400)', marginLeft: 6 }}>
+                ({(data?.roles ?? []).length})
+              </span>
+            </div>
             {(data?.roles ?? []).map((roleOption) => {
               const active = roleOption.id === selectedRole
               return (
@@ -243,11 +250,24 @@ export default function RolePermissionsPage({ user }) {
                     style={{ color: roleOption.color }}
                     aria-hidden="true"
                   />
-                  <span className={`rp-role-link-label${active ? ' active' : ''}`}>{roleOption.label}</span>
+                  <span className={`rp-role-link-label${active ? ' active' : ''}`}>
+                    {roleOption.label}
+                    {roleOption.isFullAccess && (
+                      <span style={{ fontSize: 10, marginLeft: 6, color: 'var(--gray-400)' }}>Full access</span>
+                    )}
+                    {!roleOption.isSystem && !roleOption.isFullAccess && (
+                      <span style={{ fontSize: 10, marginLeft: 6, color: 'var(--primary)' }}>Custom</span>
+                    )}
+                  </span>
                   {active && <i className="fa-solid fa-chevron-right rp-role-link-chevron" aria-hidden="true" />}
                 </button>
               )
             })}
+            {(data?.roles ?? []).length === 0 && (
+              <div style={{ padding: '12px 16px', fontSize: 13, color: 'var(--gray-500)' }}>
+                No roles found. Create roles on the <strong>Roles</strong> page first.
+              </div>
+            )}
             <div className="rp-role-note">
               <i className="fa-solid fa-shield-halved" style={{ marginRight: 4 }} aria-hidden="true" />
               SuperAdmin and Company Admin always have full access and cannot be restricted.
@@ -266,11 +286,15 @@ export default function RolePermissionsPage({ user }) {
                 <div>
                   <div className="rp-main-title">{data?.roleLabel} Permissions</div>
                   <div className="rp-main-subtitle">
-                    {data?.hasCustom ? 'Custom permissions configured' : 'Using system defaults'}
+                    {roleReadOnly
+                      ? 'Full access — permissions cannot be restricted'
+                      : data?.hasCustom
+                        ? 'Custom permissions configured'
+                        : 'Using system defaults'}
                   </div>
                 </div>
               </div>
-              {data?.hasCustom && (
+              {data?.hasCustom && !roleReadOnly && (
                 <button type="button" className="btn btn-outline btn-sm rp-reset-btn" onClick={handleReset}>
                   <i className="fa-solid fa-rotate-left" aria-hidden="true" /> Reset to Defaults
                 </button>
@@ -291,6 +315,7 @@ export default function RolePermissionsPage({ user }) {
                         type="checkbox"
                         checked={isModuleFullyGranted(mod)}
                         onChange={(e) => toggleModule(mod.module, e.target.checked)}
+                        disabled={roleReadOnly}
                         style={{ width: 14, height: 14 }}
                       />
                       All
@@ -303,6 +328,7 @@ export default function RolePermissionsPage({ user }) {
                           type="checkbox"
                           checked={perm.granted}
                           onChange={(e) => togglePermission(perm.key, e.target.checked)}
+                          disabled={roleReadOnly}
                         />
                         <div>
                           <div className="rp-perm-label">{perm.label}</div>
@@ -321,7 +347,7 @@ export default function RolePermissionsPage({ user }) {
                 </div>
               )}
 
-              {modulesWithState.length > 0 && (
+              {modulesWithState.length > 0 && !roleReadOnly && (
                 <div className="rp-form-actions">
                   <button type="button" className="btn btn-outline" onClick={handleDiscard} disabled={saving}>
                     Discard Changes

@@ -26,12 +26,36 @@ const ADMIN_MODULE_PAGES = new Set([
   'holidays',
 ])
 
+const PAGE_PERMISSION_MAP = {
+  employees: ['employees.view'],
+  departments: ['departments.view'],
+  attendance_overview: ['attendance.view'],
+  attendance_calendar: ['attendance.view'],
+  time_requests_admin: ['time_requests.view'],
+  shifts: ['shifts.view'],
+  shift_schedule: ['shifts.schedule'],
+  leaves_admin: ['leaves.view'],
+  disputes_admin: ['disputes.view'],
+  payroll: ['payroll.view'],
+  fbr_payments: ['fbr_payments.view'],
+  tax_slabs: ['tax_slabs.view'],
+  pf_config: ['pf_config.view'],
+  company_policy: ['company_policy.view'],
+  holidays: ['holidays.view'],
+  tax_certificate: ['tax_certificate.view'],
+  company_settings: ['company.settings'],
+  employee_salary_history: ['salary_history.view', 'employees.view'],
+}
+
 export function isFullAccessRole(role) {
   return hasRole(role, 'superadmin', 'companyadmin')
 }
 
-export function isFullHierarchyRole(role) {
-  return hasRole(role, 'superadmin', 'companyadmin', 'hr')
+export function isFullHierarchyRole(user) {
+  if (!user) return false
+  if (isFullAccessRole(user.role)) return true
+  return canAccess(user, 'employees', 'view')
+    || canAccess(user, 'departments', 'view')
 }
 
 export function canAccess(user, module, action) {
@@ -41,9 +65,31 @@ export function canAccess(user, module, action) {
   return user.permissions?.[key] === true
 }
 
+export function canAccessAny(user, keys) {
+  if (!user) return false
+  if (isFullAccessRole(user.role)) return true
+  return keys.some((key) => user.permissions?.[key] === true)
+}
+
+export function canManageModule(user, module) {
+  if (!user) return false
+  if (isFullAccessRole(user.role)) return true
+  const actions = ['manage', 'edit', 'create', 'delete', 'approve', 'generate', 'schedule']
+  return actions.some((action) => canAccess(user, module, action))
+}
+
 export function showMyWorkspace(user) {
   if (!user) return false
-  return hasRole(user.role, 'employee') || user.attendanceMandatory === true
+  if (isFullAccessRole(user.role)) return true
+  if (user.attendanceMandatory === true) return true
+  return canAccessAny(user, [
+    'payslips.view',
+    'tax_certificate.view',
+    'attendance.view',
+    'leaves.view',
+    'disputes.view',
+    'time_requests.view',
+  ]) || hasRole(user.role, 'employee')
 }
 
 export function canViewPage(user, pageId) {
@@ -51,11 +97,11 @@ export function canViewPage(user, pageId) {
   if (['dashboard', 'profile', 'logout'].includes(pageId)) return true
 
   if (MY_WORKSPACE_PAGES.has(pageId)) {
-    return showMyWorkspace(user) || isFullAccessRole(user.role)
+    return showMyWorkspace(user)
   }
 
   if (pageId === 'attendance_calendar') {
-    return canAccess(user, 'attendance', 'view') || showMyWorkspace(user)
+    return canViewMenuItem(user, 'attendance_calendar')
   }
 
   if (pageId === 'employee_hierarchy') {
@@ -74,12 +120,16 @@ export function canViewPage(user, pageId) {
     return hasRole(user.role, 'superadmin')
   }
 
-  if (['roles', 'company_settings', 'role_permissions'].includes(pageId)) {
+  if (pageId === 'roles' || pageId === 'role_permissions') {
     return hasRole(user.role, 'superadmin', 'companyadmin')
   }
 
+  if (pageId === 'company_settings') {
+    return canAccess(user, 'company', 'settings')
+  }
+
   if (pageId === 'employee_salary_history') {
-    return canViewMenuItem(user, 'employees')
+    return canViewMenuItem(user, 'employee_salary_history')
   }
 
   if (ADMIN_MODULE_PAGES.has(pageId)) {
@@ -101,15 +151,21 @@ export function canViewMenuItem(user, menuId) {
     case 'companies':
     case 'user_management':
       return hasRole(user.role, 'superadmin')
+    case 'roles':
+    case 'role_permissions':
+      return hasRole(user.role, 'superadmin', 'companyadmin')
+    case 'company_settings':
+      return canAccess(user, 'company', 'settings')
     case 'employee_hierarchy':
-      return isFullHierarchyRole(user.role)
-        || hasRole(user.role, 'employee')
-        || user.attendanceMandatory === true
+      return isFullHierarchyRole(user)
+        || showMyWorkspace(user)
     case 'attendance_calendar':
     case 'attendance_overview':
       return canAccess(user, 'attendance', 'view')
     case 'time_requests_admin':
       return canAccess(user, 'time_requests', 'view')
+    case 'time_requests':
+      return showMyWorkspace(user)
     case 'shifts':
       return canAccess(user, 'shifts', 'view')
     case 'shift_schedule':
@@ -123,7 +179,8 @@ export function canViewMenuItem(user, menuId) {
     case 'fbr_payments':
       return canAccess(user, 'fbr_payments', 'view')
     case 'tax_certificate':
-      return canAccess(user, 'tax_certificate', 'view')
+    case 'tax_certificate_my':
+      return canAccess(user, 'tax_certificate', 'view') || showMyWorkspace(user)
     case 'tax_slabs':
       return canAccess(user, 'tax_slabs', 'view')
     case 'pf_config':
@@ -132,7 +189,15 @@ export function canViewMenuItem(user, menuId) {
       return canAccess(user, 'company_policy', 'view')
     case 'holidays':
       return canAccess(user, 'holidays', 'view')
-    default:
-      return true
+    case 'my_attendance':
+    case 'my_leaves':
+    case 'my_disputes':
+    case 'my_payslip':
+      return showMyWorkspace(user)
+    default: {
+      const keys = PAGE_PERMISSION_MAP[menuId]
+      if (keys) return canAccessAny(user, keys)
+      return false
+    }
   }
 }
