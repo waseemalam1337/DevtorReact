@@ -94,7 +94,7 @@ export default function OrgHierarchyPage({ user }) {
         const result = await fetchEmployeeHierarchy(
           selectedCompanyId ? Number(selectedCompanyId) : undefined,
         );
-        debugger;
+
         setData(result);
         setEmployeeId("");
         if (isSuperAdmin && result.companies?.length) {
@@ -125,7 +125,10 @@ export default function OrgHierarchyPage({ user }) {
     setEmployeeId(event.target.value);
   }
 
-  const roots = data?.roots ?? [];
+  const roots =
+    data?.roots?.filter(
+      (child) => child.status?.toLowerCase() === "active".toLowerCase(),
+    ) ?? [];
   const hasEmployees = (data?.totalEmployees ?? 0) > 0;
 
   const employeeOptions = useMemo(() => {
@@ -145,7 +148,6 @@ export default function OrgHierarchyPage({ user }) {
   }, [roots]);
 
   const filteredRoots = useMemo(() => {
-    debugger;
     if (!employeeId) return roots;
 
     const targetId = Number(employeeId);
