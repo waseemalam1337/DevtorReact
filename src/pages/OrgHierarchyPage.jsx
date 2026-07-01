@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fetchEmployeeHierarchy } from "../services/employeesApi";
 import { getRoleLabel } from "../utils/roleLabels";
 import { hasRole } from "../utils/roles";
@@ -46,14 +46,17 @@ function EmployeeNodeCard({ node }) {
 }
 
 function OrgTreeNode({ node, isRoot = false }) {
-  const hasChildren = (node.children?.length ?? 0) > 0;
+  const activeChildren = (node.children ?? []).filter(
+    (child) => child.status?.toLowerCase() === "active",
+  );
+  const hasChildren = activeChildren.length > 0;
 
   return (
     <li
       className={[
         "org-tree-item",
         isRoot ? "org-tree-item--root" : "",
-        hasChildren ? "org-tree-item--branch" : "",
+        hasChildren ? "org-tree-item--branch" : "org-tree-item--leaf",
       ]
         .filter(Boolean)
         .join(" ")}
@@ -63,13 +66,9 @@ function OrgTreeNode({ node, isRoot = false }) {
       </div>
       {hasChildren && (
         <ul className="org-tree-children">
-          {node.children
-            ?.filter(
-              (child) => child.status?.toLowerCase() === "active".toLowerCase(),
-            )
-            .map((child) => (
-              <OrgTreeNode key={child.id} node={child} />
-            ))}
+          {activeChildren.map((child) => (
+            <OrgTreeNode key={child.id} node={child} />
+          ))}
         </ul>
       )}
     </li>
@@ -85,6 +84,14 @@ export default function OrgHierarchyPage({ user }) {
   const [employeeId, setEmployeeId] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const chartWrapRef = useRef(null);
+
+  const centerChartScroll = useCallback(() => {
+    const wrap = chartWrapRef.current;
+    if (!wrap) return;
+    const offset = Math.max(0, (wrap.scrollWidth - wrap.clientWidth) / 2);
+    wrap.scrollLeft = offset;
+  }, []);
 
   const loadHierarchy = useCallback(
     async (selectedCompanyId) => {
@@ -169,6 +176,14 @@ export default function OrgHierarchyPage({ user }) {
 
     return roots;
   }, [roots, employeeId]);
+
+  useEffect(() => {
+    if (loading || error || filteredRoots.length === 0) return;
+    const frame = window.requestAnimationFrame(() => {
+      centerChartScroll();
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [loading, error, filteredRoots, centerChartScroll]);
 
   return (
     <div className="org-hierarchy-page">
@@ -263,7 +278,7 @@ export default function OrgHierarchyPage({ user }) {
       )}
 
       {!loading && !error && filteredRoots.length > 0 && (
-        <div className="org-hierarchy-chart-wrap">
+        <div className="org-hierarchy-chart-wrap" ref={chartWrapRef}>
           {data?.scopedToViewer && (
             <p className="org-hierarchy-hint">
               Showing your manager, teammates, and people who report to you.
@@ -274,6 +289,10 @@ export default function OrgHierarchyPage({ user }) {
               Employees without a manager are shown in separate trees below.
             </p>
           )}
+          <p className="org-hierarchy-scroll-hint">
+            <i className="fa-solid fa-arrows-left-right" aria-hidden="true" />
+            Scroll horizontally to view the full organization chart
+          </p>
           <div className="org-hierarchy-chart">
             {filteredRoots.map((root) => (
               <div key={root.id} className="org-tree-root">

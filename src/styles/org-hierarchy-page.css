@@ -45,45 +45,66 @@
 
 .org-hierarchy-chart-wrap {
   overflow: auto;
-  padding: 24px 16px 32px;
+  max-width: 100%;
+  padding: 20px 8px 28px;
   background: var(--white);
   border: 1px solid var(--gray-200);
   border-radius: 12px;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  -webkit-overflow-scrolling: touch;
 }
 
 .org-hierarchy-hint {
-  margin: 0 0 20px;
+  margin: 0 0 12px;
   font-size: 13px;
   color: var(--gray-500);
   text-align: center;
 }
 
+.org-hierarchy-scroll-hint {
+  margin: 0 0 16px;
+  font-size: 12px;
+  color: var(--gray-400);
+  text-align: center;
+}
+
+.org-hierarchy-scroll-hint i {
+  margin-right: 6px;
+}
+
 .org-hierarchy-chart {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 56px;
-  width: 100%;
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  margin: 0 auto;
+  padding: 8px 48px 24px;
+  box-sizing: border-box;
 }
 
 .org-tree-root {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  overflow-x: auto;
-  padding: 8px 4px 16px;
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  margin: 0 auto 48px;
+  padding: 0 24px;
+  box-sizing: border-box;
 }
 
-/* ── Custom org tree (aligned connector lines) ── */
+.org-tree-root:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Org tree connectors ── */
 .org-tree {
   --org-line-color: var(--gray-300);
   --org-line-width: 2px;
-  --org-line-gap: 36px;
-  --org-node-gap: 24px;
-  --org-card-width: 200px;
+  --org-line-gap: 32px;
+  --org-node-gap: 20px;
+  --org-card-width: 220px;
 
-  margin: 0;
+  display: inline-block;
+  width: max-content;
+  margin: 0 auto;
   padding: 0;
   list-style: none;
 }
@@ -96,15 +117,22 @@
 
 .org-tree-children {
   display: flex;
+  flex-direction: row;
   justify-content: center;
+  align-items: flex-start;
   flex-wrap: nowrap;
-  width: 100%;
+  width: max-content;
+  min-width: 100%;
+  margin: 0 auto;
   padding-top: var(--org-line-gap);
   position: relative;
-  margin-top: 4px;
 }
 
-/* Vertical stem from parent card down to the sibling bar */
+.org-tree-children:empty {
+  display: none;
+}
+
+/* Vertical stem from parent card to sibling bar */
 .org-tree-children::before {
   content: '';
   position: absolute;
@@ -122,15 +150,16 @@
   flex-direction: column;
   align-items: center;
   flex: 0 0 auto;
-  min-width: calc(var(--org-card-width) + var(--org-node-gap));
   padding: var(--org-line-gap) calc(var(--org-node-gap) / 2) 0;
   box-sizing: border-box;
 }
 
-/* Parent nodes expand to full width of their subtree */
 .org-tree-item--branch {
   width: max-content;
-  max-width: none;
+}
+
+.org-tree-item--leaf {
+  min-width: calc(var(--org-card-width) + var(--org-node-gap));
 }
 
 .org-tree-item--root {
@@ -142,7 +171,7 @@
   display: none;
 }
 
-/* Horizontal + vertical connectors for each child column */
+/* Horizontal bar + vertical drop to each child column */
 .org-tree-item::before,
 .org-tree-item::after {
   content: '';
@@ -151,6 +180,7 @@
   width: 50%;
   height: var(--org-line-gap);
   box-sizing: border-box;
+  pointer-events: none;
 }
 
 .org-tree-item::before {
@@ -164,6 +194,7 @@
   border-left: var(--org-line-width) solid var(--org-line-color);
 }
 
+/* Single child: only the parent stem, no sibling bar on the child */
 .org-tree-item:only-child::before,
 .org-tree-item:only-child::after {
   display: none;
@@ -200,6 +231,7 @@
   align-items: flex-start;
   gap: 10px;
   width: var(--org-card-width);
+  min-width: var(--org-card-width);
   padding: 12px 14px;
   background: var(--white);
   border: 1px solid var(--gray-200);
@@ -275,4 +307,19 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--gray-500);
+}
+
+@media (max-width: 768px) {
+  .org-hierarchy-chart {
+    padding: 8px 24px 20px;
+  }
+
+  .org-tree-root {
+    padding: 0 12px;
+  }
+
+  .org-tree {
+    --org-card-width: 200px;
+    --org-node-gap: 14px;
+  }
 }
